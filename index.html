@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ek Choti Si Birthday Surprise 🎂✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--pink:#ff7eb6;--rose:#ff4f9a;--purple:#8b5cf6;--cream:#fff7ef;--ink:#43253d;--glass:rgba(255,255,255,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Nunito,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#ffd8ea,transparent 28%),radial-gradient(circle at 85% 15%,#ddd0ff,transparent 30%),linear-gradient(135deg,#fff7ef,#f9efff);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}.page{display:none;min-height:100vh;padding:42px 18px 80px;position:relative;overflow:hidden}.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center}.wrap{width:min(980px,100%);text-align:center;position:relative;z-index:2}
+h1{font-size:clamp(2.3rem,9vw,5.6rem);margin:.15em 0;line-height:.98;font-weight:900}.subtitle{font-size:clamp(1rem,3.8vw,1.35rem);max-width:720px;margin:14px auto 28px;line-height:1.7}.script{font-family:Caveat,cursive}.accent{color:var(--rose)}
+.btn{border:0;border-radius:999px;padding:14px 23px;margin:8px;background:linear-gradient(135deg,var(--rose),var(--purple));color:#fff;font-weight:900;cursor:pointer;box-shadow:0 10px 28px rgba(139,92,246,.25);transition:.2s}.btn:hover{transform:translateY(-3px) scale(1.02)}.btn:active{transform:scale(.97)}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(14px);border-radius:28px;box-shadow:0 18px 55px rgba(86,39,88,.12);padding:28px}
+.password-box{width:min(430px,100%)}input{width:100%;padding:15px 18px;border:2px solid #efcde1;border-radius:18px;outline:none;background:#fff;color:var(--ink);text-align:center;font-size:1.1rem;letter-spacing:5px}input:focus{border-color:var(--rose)}.error{min-height:28px;color:#d9366b;font-weight:800}.shake{animation:shake .35s}.cake{font-size:clamp(6rem,22vw,11rem);filter:drop-shadow(0 15px 20px rgba(255,79,154,.18));animation:float 3s ease-in-out infinite}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.confetti{position:fixed;top:-15px;width:9px;height:15px;z-index:99;pointer-events:none;animation:fall linear forwards}.orb{position:absolute;border-radius:50%;opacity:.35;filter:blur(2px)}.orb.one{width:180px;height:180px;background:#ff8fc2;left:-70px;top:8%}.orb.two{width:220px;height:220px;background:#a78bfa;right:-90px;bottom:5%}
+.letter{max-width:800px;text-align:left;font-size:1.1rem;line-height:1.9}.letter p{margin:0 0 18px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:25px 0}.art{min-height:230px;border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#ffd6e8,#ddd0ff 55%,#fff1d5);box-shadow:0 14px 35px rgba(90,55,110,.12);cursor:pointer;transition:.25s}.art:hover{transform:translateY(-6px) rotate(-1deg)}.art .emoji{font-size:5rem}.art p{font-family:Caveat,cursive;font-size:1.45rem;margin:8px 0 0}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}.wish{background:rgba(255,255,255,.76);border:2px solid transparent;border-radius:24px;padding:22px;cursor:pointer;transition:.25s;min-height:145px}.wish:hover{transform:translateY(-4px);border-color:#f4b2d1}.wish.open{grid-column:1/-1;border-color:var(--rose);background:#fff}.wish .icon{font-size:2.4rem}.wish h3{margin:8px 0}.wishtext{display:none;line-height:1.7;text-align:left}.wish.open .wishtext{display:block;animation:pop .25s}.wish.open .choose{display:none}
+.jokes{display:grid;gap:12px;max-width:700px;margin:25px auto}.joke{padding:18px 20px;border-radius:20px;background:#fff8;border:1px solid #fff;cursor:pointer;font-weight:800}.joke span{display:none;font-weight:600;margin-top:9px;line-height:1.6}.joke.revealed span{display:block;animation:pop .2s}
+.count{font-size:clamp(4rem,20vw,9rem);font-weight:900}.final{font-size:clamp(3rem,12vw,7rem);background:linear-gradient(90deg,var(--rose),var(--purple),#ff9d4d);-webkit-background-clip:text;color:transparent}
+.progress{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;padding:7px 13px;border-radius:999px;background:#fff9;backdrop-filter:blur(10px);font-size:.85rem;font-weight:900;display:none}.music{position:fixed;right:14px;bottom:14px;z-index:30;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--rose);box-shadow:0 8px 25px #6b3c661c;cursor:pointer}
+@media(max-width:650px){.wishes{grid-template-columns:1fr 1fr}.wish.open{grid-column:1/-1}.page{padding-top:65px}.letter{font-size:1rem}.glass{padding:20px}}
+@media(max-width:430px){.wishes{grid-template-columns:1fr}.wish.open{grid-column:auto}}
+</style>
+</head>
+<body>
+<div id="progress" class="progress"></div><button class="music" id="musicBtn" title="Music">🎵</button>
+<div class="orb one"></div><div class="orb two"></div>
+
+<section class="page active" id="p1"><div class="wrap">
+  <div class="glass password-box">
+    <div style="font-size:4rem">🎁✨</div><h1 class="script">Ek Choti Si<br><span class="accent">Birthday Surprise</span> 🎂</h1>
+    <p class="subtitle">Darwaza kholne ke liye secret code enter karo 👀💖</p>
+    <input id="pass" type="password" inputmode="numeric" maxlength="12" placeholder="Secret code">
+    <div id="err" class="error"></div>
+    <button class="btn" onclick="unlock()">Enter Surprise 🎀</button>
+  </div>
+</div></section>
+
+<section class="page" id="p2"><div class="wrap">
+  <div class="cake">🎂</div><h1>FINALLY...<br><span class="accent">TUMHARA DIN AA HI GAYA!</span> 🥳</h1>
+  <p class="subtitle">Aaj ka din thora sa zyada special hai... kyun ke aaj officially ek aur level unlock ho gaya 😂🎮🎂<br>Abhi surprise kaafi baqi hai, so ready rehna 👀💗</p>
+  <button class="btn" onclick="go(3)">Next Surprise → ✨</button>
+</div></section>
+
+<section class="page" id="p3"><div class="wrap">
+  <div class="glass letter"><h1 class="script" style="text-align:center">Tumhare Liye Ek Choti Si Baat... 💌</h1>
+  <p>Birthday sirf cake, candles aur balloons ka naam nahi hota. Kabhi kabhi ek simple sa din kisi special insaan ki wajah se bohat zyada khoobsurat lagne lagta hai. 🌸</p>
+  <p>Toh aaj bas itna kehna tha ke tum hamesha khush raho, muskurati/muskurate raho, aur zindagi tumhare liye woh saari achi cheezein le kar aaye jo tum deserve karte/karti ho. ✨</p>
+  <p>Aur haan... itni tareef ke baad attitude thora control mein rakhna 😂💗</p></div>
+  <button class="btn" onclick="go(4)">Abhi Aur Bhi Baqi Hai 👀✨</button>
+</div></section>
+
+<section class="page" id="p4"><div class="wrap">
+  <h1>Ab Tumhari Marzi... 💭💖</h1><p class="subtitle">Ek wish choose karo... lekin sirf <b>EK</b> 👀😂</p>
+  <div class="wishes" id="wishes">
+    <div class="wish" onclick="chooseWish(this)"><div class="icon">💖</div><h3>Sweet Wish</h3><div class="choose">Tap to open ✨</div><div class="wishtext">Dil se wish hai ke tumhari zindagi mein har naya din thori aur khushi, thori aur roshni aur bohat saari muskurahatein laaye. Tum jahan raho, khush raho. 💖</div></div>
+    <div class="wish" onclick="chooseWish(this)"><div class="icon">😂</div><h3>Funny Wish</h3><div class="choose">Tap to open ✨</div><div class="wishtext">Allah tumhein itni khushiyan de ke tumhare phone ki storage bhi kam par jaye... aur cake itna mile ke calories khud resign kar dein. 😂🎂</div></div>
+    <div class="wish" onclick="chooseWish(this)"><div class="icon">🥹</div><h3>Emotional Wish</h3><div class="choose">Tap to open ✨</div><div class="wishtext">Kuch log zindagi mein aate hain aur normal days ko bhi memorable bana dete hain. Meri wish hai ke tumhari life mein hamesha aise hi khoobsurat log aur moments rahen. 🥹💗</div></div>
+    <div class="wish" onclick="chooseWish(this)"><div class="icon">👑</div><h3>Special Wish</h3><div class="choose">Tap to open ✨</div><div class="wishtext">Aaj tumhara din hai, is liye aaj tum officially VIP ho. 👑 Jo bhi sapna dil mein hai, umeed hai ek din woh tumhare saamne khara ho aur tum bolo: “Finally!” ✨</div></div>
+    <div class="wish" onclick="chooseWish(this)"><div class="icon">🌙</div><h3>Midnight Wish</h3><div class="choose">Tap to open ✨</div><div class="wishtext">Jab raat quiet ho aur stars aasman mein hon, tab meri wish simple hai: tumhara agla saal sukoon, roshni aur beautiful surprises se bhara ho. 🌙⭐</div></div>
+    <div class="wish" onclick="chooseWish(this)"><div class="icon">🎂</div><h3>Cake Wish</h3><div class="choose">Tap to open ✨</div><div class="wishtext">Cake tumhara, candles tumhari, wish tumhari... lekin ek slice mera bhi banta hai. Warna birthday officially invalid samjha jayega. 😂🎂</div></div>
+  </div>
+  <p id="wishNote" style="font-weight:800">Bas ek choose karna tha... tumne ye wala choose kar liya 😂💗</p>
+  <button class="btn" onclick="go(5)">Theek Hai... Agay Chalo 👀 →</button>
+</div></section>
+
+<section class="page" id="p5"><div class="wrap">
+  <h1 class="script">Custom Birthday Paintings 🎨🌙</h1><p class="subtitle">Har painting ek choti si birthday story hai. Kisi ko tap karo ✨</p>
+  <div class="gallery">
+    <div class="art" onclick="artPop('Birthday Cake 🎂')"><div class="emoji">🎂🌸</div><p>“Cake, candles aur thori si magic.”</p></div>
+    <div class="art" onclick="artPop('Moonlit Night 🌙')"><div class="emoji">🌙✨</div><p>“Raat bhi aaj thori zyada khoobsurat hai.”</p></div>
+    <div class="art" onclick="artPop('Dream Garden 🌸')"><div class="emoji">🌸🦋</div><p>“Har phool ek choti si dua.”</p></div>
+    <div class="art" onclick="artPop('Balloon Sky 🎈')"><div class="emoji">🎈💫</div><p>“Khushiyan aasman tak.”</p></div>
+    <div class="art" onclick="artPop('The Big Celebration 🎉')"><div class="emoji">🎉🎂💖</div><p>“Aur phir... celebration!”</p></div>
+  </div>
+  <button class="btn" onclick="go(6)">Next → 🎀</button>
+</div></section>
+
+<section class="page" id="p6"><div class="wrap">
+  <h1>Ab Thori Si Beizzati Bhi Banti Hai 😂</h1><p class="subtitle">Tension nahi, sab pyaar se hai. Mostly. 👀</p>
+  <div class="jokes">
+    <div class="joke" onclick="reveal(this)">😂 Birthday Rule #1 <span>Aaj tum jo bolo woh maan lena hai... lekin sirf aaj. Kal se phir negotiations shuru. 😂</span></div>
+    <div class="joke" onclick="reveal(this)">🎂 Cake Tax <span>Birthday person hone ka matlab ye nahi ke cake ka 100% hissa tumhara hai. Ek slice tax mein jayega. 😌</span></div>
+    <div class="joke" onclick="reveal(this)">👑 VIP Status <span>Aaj tum VIP ho. Kal normal human mode automatically activate ho jayega. 😂</span></div>
+    <div class="joke" onclick="reveal(this)">📸 Photo Evidence <span>Aaj ke din ki photos sambhal kar rakhna. Future mein embarrassing birthday archive kaam aayega. 😭😂</span></div>
+    <div class="joke" onclick="reveal(this)">🥳 Final Warning <span>Itni khushi allowed hai, bas overconfidence ko invitation mat dena. 😂💗</span></div>
+  </div>
+  <button class="btn" onclick="go(7)">Ab Serious Hona Hai... 💌 →</button>
+</div></section>
+
+<section class="page" id="p7"><div class="wrap">
+  <div class="glass letter"><h1 class="script" style="text-align:center">Ek Aakhri Baat... 💌</h1>
+  <p>Aaj ke din meri sab se genuine wish tumhare liye ye hai ke tumhari zindagi mein khushi kabhi sirf ek temporary moment na ho, balki tumhari everyday life ka hissa ban jaye. 💖</p>
+  <p>Jo dreams tumhare dil mein hain, unke peeche jao. Jo cheezein tumhein genuinely khush karti hain, unhein value do. Aur jab life thori difficult ho, yaad rakhna ke difficult chapters bhi story ka end nahi hote. 🌙✨</p>
+  <p>Thank you for being exactly the person you are — thori si pagal, thori si annoying 😂, lekin bohat special.</p>
+  <p>Allah tumhari zindagi ko khushiyon, kamyabi, sukoon aur bohat sari khoobsurat yaadon se bhar de. Aur haan... Birthday Mubarak, pagal insaan 😂💖🎂</p></div>
+  <button class="btn" onclick="finale()">Aakhri Surprise → 🎉</button>
+</div></section>
+
+<section class="page" id="p8"><div class="wrap">
+  <div id="count" class="count">3</div>
+  <div id="finalBox" style="display:none"><div class="cake">🎂</div><h1 class="final">HAPPY BIRTHDAYYYY!!! 🥳💖</h1><p class="subtitle">Bas itna hi tha mera chota sa surprise...<br>Lekin birthday wish dil se thi. 💗<br>Happy Birthday! 🎂✨</p>
+  <button class="btn" onclick="go(2)">Replay Surprise 🔄</button><button class="btn" onclick="go(1)">Start From Beginning 🎁</button></div>
+</div></section>
+
+<script>
+let current=1;
+const progress=document.getElementById('progress');
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');current=n;progress.style.display=n===1?'none':'block';progress.textContent=`Surprise ${n}/8 ✨`;window.scrollTo({top:0,behavior:'smooth'});if(n===2)confetti(55)}
+function unlock(){const v=document.getElementById('pass').value;const inp=document.getElementById('pass');const e=document.getElementById('err');if(v==='1234'){e.textContent='';go(2)}else{e.textContent='Oops! 😭 Ye code ghalat hai... dobara try karo 😂💗';inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function chooseWish(el){document.querySelectorAll('.wish').forEach(x=>x.classList.remove('open'));el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'center'})}
+function reveal(el){el.classList.toggle('revealed')}
+function artPop(name){confetti(18);alert(name+' ✨\\n\\nCustom birthday artwork selected!')}
+function confetti(n=35){for(let i=0;i<n;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff7eb6','#8b5cf6','#ffd166','#67e8f9','#fb7185'][Math.floor(Math.random()*5)];c.style.animationDuration=(2.5+Math.random()*3)+'s';c.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
+function finale(){go(8);let count=3;const el=document.getElementById('count'),box=document.getElementById('finalBox');box.style.display='none';el.style.display='block';const t=setInterval(()=>{count--;if(count>0)el.textContent=count;else{clearInterval(t);el.style.display='none';box.style.display='block';confetti(140)}},900)}
+let audioCtx=null,playing=false,osc=[];
+document.getElementById('musicBtn').onclick=()=>{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();playing=true;playTune()}else{playing=!playing;if(playing)playTune();}};
+function playTune(){if(!playing)return;const notes=[261.63,329.63,392,523.25,392,329.63];let i=0;const timer=setInterval(()=>{if(!playing){clearInterval(timer);return}const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=notes[i++%notes.length];o.type='sine';g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.45);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.5)},480)}
+</script>
+</body></html>
